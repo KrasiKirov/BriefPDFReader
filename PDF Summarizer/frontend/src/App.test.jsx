@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the BriefPDF Reader upload screen', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /BriefPDF\s*Reader/i })).toBeInTheDocument();
+  expect(screen.getByText(/Browse/i)).toBeInTheDocument();
 });
