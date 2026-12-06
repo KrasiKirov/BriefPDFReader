@@ -6,8 +6,8 @@ import axios from 'axios';
 
 // In production the frontend and backend are on different origins, so the API
 // base URL is configured at build time. Empty in dev -> relative path uses the
-// CRA proxy (package.json "proxy").
-const API_BASE = process.env.REACT_APP_API_BASE_URL || '';
+// Vite dev proxy (vite.config.js).
+const API_BASE = import.meta.env.REACT_APP_API_BASE_URL || '';
 
 function PDFSummary() {
     const [result, setResult] = useState('');

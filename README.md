@@ -56,14 +56,14 @@ browser. The frontend talks to the backend over HTTPS via a build-time
 
 ## Tech stack
 
-- **Frontend** — React (CRA), react-markdown, axios. Deployed on **Vercel**.
+- **Frontend** — React (Vite), react-markdown, axios. Deployed on **Vercel**.
 - **Backend** — Node, Express, Multer, pdf.js-extract, OpenAI SDK v4. Deployed on **Railway** (Docker).
 - **AI** — OpenAI `gpt-4.1-mini`.
-- **Tests** — Jest + supertest.
+- **Tests** — Jest + supertest (backend), Vitest + Testing Library (frontend).
 
 ## Run locally
 
-Requires Node 18+ and an OpenAI API key.
+Requires Node 20.19+ (22.12+ to run the frontend tests) and an OpenAI API key.
 
 **Backend** (from `PDF Summarizer/`)
 
@@ -80,13 +80,14 @@ npm install
 npm start                   # http://localhost:3000 (proxies /api -> :5000)
 ```
 
-Leave `REACT_APP_API_BASE_URL` empty for local dev, the CRA proxy forwards
+Leave `REACT_APP_API_BASE_URL` empty for local dev, the Vite dev proxy forwards
 `/api` calls to the local backend.
 
 **Tests** (from `PDF Summarizer/`)
 
 ```bash
-npm test
+npm test                    # backend (Jest)
+npm test --prefix frontend  # frontend (Vitest)
 ```
 
 ## Project layout
